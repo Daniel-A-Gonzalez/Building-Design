@@ -612,7 +612,7 @@ def main():
     with st.sidebar:
         st.header("Inputs")
         
-        st.write("**Elevation workbook**")
+        st.write("Elevation workbook")
         with st.container(border=True):
             workbook = st.file_uploader(
                 "Upload a different workbook",type=["xls", "xlsx"],
