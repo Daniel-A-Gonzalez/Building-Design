@@ -601,7 +601,7 @@ def main():
     """Build the page: inputs in the sidebar, results in tabs."""
     st.set_page_config(page_title="Building Design", layout="wide")
     st.title("Building Design")
-    st.write("If desired, add an elevation workbook (cut_fill_data.xls is selected by default). \n Enter building details and then run the design. ")
+    st.write("If desired, add an elevation workbook (cut_fill_data.xls is selected by default).  \n Enter building details and then run the design. ")
 
     if USE_DEMO_DATA:
         st.warning("Demo mode: results below are sample numbers, not "
