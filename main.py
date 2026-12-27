@@ -1,6 +1,6 @@
 from wind_resist import wind_checks
 import cut_fill
-import column_design_b as cd
+import column_design as cd
 import numpy as np
 import footing_design as fd
 
