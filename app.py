@@ -612,7 +612,11 @@ def main():
     with st.sidebar:
         st.header("Inputs")
         
-        st.write("Elevation workbook")
+        st.markdown(
+            '<div style="font-size:14px; margin-bottom:-12px;">'
+            'Elevation workbook</div>',
+            unsafe_allow_html=True
+        )
         with st.container(border=True):
             workbook = st.file_uploader(
                 "Upload a different workbook",type=["xls", "xlsx"],
