@@ -1,4 +1,4 @@
-# Our Super Awesome Project
+# Project Building Plan
 
 ## Team Resources
 
