@@ -613,7 +613,7 @@ def main():
         st.header("Inputs")
         
         st.markdown(
-            '<div style="font-size:14px; margin-bottom:-0px;">'
+            '<div style="font-size:14px; margin-bottom:-4px;">'
             'Elevation workbook</div>',
             unsafe_allow_html=True
         )
