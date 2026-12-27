@@ -56,6 +56,8 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
+from pathlib import Path
+from io import BytesIO
 # Set to False once main.main() returns the dict described above.
 # While True, the page shows sample numbers so the layout can be built
 # and tested before the rest of the program is finished.
@@ -610,8 +612,14 @@ def main():
     with st.sidebar:
         st.header("Inputs")
         workbook = st.file_uploader(
-            "Elevation workbook", type=["xls", "xlsx"],
-            help="Needs sheets 'Original elevations' and 'Proposed Elevations'.")
+            "Upload a different elevation workbook (optional)",type=["xls", "xlsx"],
+            help="Leave empty to use the included example site or add an excel file that contains sheets labeled 'Original elevations' and 'Proposed Elevations' .")
+        if uploaded_workbook is None:
+            default_path = Path(__file__).parent / "cut_fill_data.xls"
+            workbook = BytesIO(default_path.read_bytes())
+            st.caption("Using the example elevation workbook.")
+        else:
+            workbook = uploaded_workbook
         footprint_area = st.number_input(
             "Building footprint area (ft²)", min_value=0.0, value=22500.0,
             step=100.0, help="Area of ONE floor, not the total of all floors.")
