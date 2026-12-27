@@ -621,7 +621,7 @@ def main():
         if workbook is None:
             default_path = Path(__file__).parent / "cut_fill_data.xls"
             workbook = BytesIO(default_path.read_bytes())
-           st.info(
+            st.info(
                 "📄 Using: **cut_fill_data.xls**\n\n"
                 "Example workbook included — ready to run")
             
