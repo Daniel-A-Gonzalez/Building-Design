@@ -613,43 +613,17 @@ def main():
         st.header("Inputs")
         
         st.markdown("**Elevation workbook**")
-        workbook = st.file_uploader(
-            "Upload a different workbook",type=["xls", "xlsx"],
-            help="Add an excel file containing sheets labeled 'Original elevations' and 'Proposed Elevations' .")
-        st.markdown("""
-            <style>
-            .st-key-elevation_upload [data-testid="stFileUploaderDropzone"] {
-                display: flex;
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 12px;
-            }
-
-            .st-key-elevation_upload
-            [data-testid="stFileUploaderDropzone"]::before {
-                content: "Upload a different workbook";
-            }
-
-            .st-key-elevation_upload
-            [data-testid="stFileUploaderDropzoneInstructions"] {
-                display: none;
-            }
-
-            .st-key-elevation_upload
-            [data-testid="stFileUploaderDropzone"]::after {
-                content: "Optional · XLS or XLSX";
-                font-size: 0.85rem;
-                opacity: 0.7;
-            }
-            </style>
-        """, unsafe_allow_html=True)
-        
-        if workbook is None:
-            default_path = Path(__file__).parent / "cut_fill_data.xls"
-            workbook = BytesIO(default_path.read_bytes())
-            st.info(
-                "📄 Using: **cut_fill_data.xls**\n\n"
-                "Example workbook included — ready to run")
+        with st.container(border=True):
+            workbook = st.file_uploader(
+                "Upload a different workbook",type=["xls", "xlsx"],
+                help="Add an excel file containing sheets labeled 'Original elevations' and 'Proposed Elevations' .")
+            st.caption("Optional · XLS or XLSX")
+            if workbook is None:
+                default_path = Path(__file__).parent / "cut_fill_data.xls"
+                workbook = BytesIO(default_path.read_bytes())
+                st.info(
+                    "📄 Using: **cut_fill_data.xls**\n\n"
+                    "Example workbook included — ready to run")
             
         footprint_area = st.number_input(
             "Building footprint area (ft²)", min_value=0.0, value=22500.0,
