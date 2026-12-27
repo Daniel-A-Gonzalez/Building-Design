@@ -612,7 +612,7 @@ def main():
     with st.sidebar:
         st.header("Inputs")
         workbook = st.file_uploader(
-            "Upload a different elevation workbook ($Optional$)",type=["xls", "xlsx"],
+            "Upload a different elevation workbook (Optional)",type=["xls", "xlsx"],
             help="Add an excel file that contains sheets labeled 'Original elevations' and 'Proposed Elevations' .")
         if workbook is None:
             default_path = Path(__file__).parent / "cut_fill_data.xls"
