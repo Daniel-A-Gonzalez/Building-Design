@@ -622,7 +622,7 @@ def main():
                 "Upload a different workbook",type=["xls", "xlsx"],
                 help="Add an excel file containing sheets labeled 'Original elevations' and 'Proposed Elevations' .")
             st.markdown(
-            '<div style="font-size:10px;">'
+            '<div style="font-size:12px; margin-bottom:8px;">'
             'Optional</div>',
             unsafe_allow_html=True
         )  
