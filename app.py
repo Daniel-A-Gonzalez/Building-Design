@@ -616,16 +616,20 @@ def main():
             '<div style="font-size:14px; margin-bottom:4px;">'
             'Elevation workbook</div>',
             unsafe_allow_html=True
-        )
+        )        
         with st.container(border=True):
             workbook = st.file_uploader(
                 "Upload a different workbook",type=["xls", "xlsx"],
                 help="Add an excel file containing sheets labeled 'Original elevations' and 'Proposed Elevations' .")
-            st.write("Optional.")
+            st.markdown(
+            '<div style="font-size:14px;>'
+            'Optional</div>',
+            unsafe_allow_html=True
+        )  
             if workbook is None:
                 default_path = Path(__file__).parent / "cut_fill_data.xls"
                 workbook = BytesIO(default_path.read_bytes())
-                st.info("Example workbook included — ready to run")
+
             
         footprint_area = st.number_input(
             "Building footprint area (ft²)", min_value=0.0, value=22500.0,
