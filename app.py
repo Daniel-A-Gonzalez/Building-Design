@@ -616,7 +616,33 @@ def main():
         workbook = st.file_uploader(
             "Upload a different workbook",type=["xls", "xlsx"],
             help="Add an excel file containing sheets labeled 'Original elevations' and 'Proposed Elevations' .")
-        st.caption("Optional · XLS or XLSX")
+        st.markdown("""
+            <style>
+            .st-key-elevation_upload [data-testid="stFileUploaderDropzone"] {
+                display: flex;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+            .st-key-elevation_upload
+            [data-testid="stFileUploaderDropzone"]::before {
+                content: "Upload a different workbook";
+            }
+
+            .st-key-elevation_upload
+            [data-testid="stFileUploaderDropzoneInstructions"] {
+                display: none;
+            }
+
+            .st-key-elevation_upload
+            [data-testid="stFileUploaderDropzone"]::after {
+                content: "Optional · XLS or XLSX";
+                font-size: 0.85rem;
+                opacity: 0.7;
+            }
+            </style>
+        """, unsafe_allow_html=True)
         
         if workbook is None:
             default_path = Path(__file__).parent / "cut_fill_data.xls"
