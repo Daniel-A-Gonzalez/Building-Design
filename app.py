@@ -614,12 +614,10 @@ def main():
         workbook = st.file_uploader(
             "Upload a different elevation workbook (optional)",type=["xls", "xlsx"],
             help="Leave empty to use the included example site or add an excel file that contains sheets labeled 'Original elevations' and 'Proposed Elevations' .")
-        if uploaded_workbook is None:
+        if workbook is None:
             default_path = Path(__file__).parent / "cut_fill_data.xls"
             workbook = BytesIO(default_path.read_bytes())
             st.caption("Using the example elevation workbook.")
-        else:
-            workbook = uploaded_workbook
         footprint_area = st.number_input(
             "Building footprint area (ft²)", min_value=0.0, value=22500.0,
             step=100.0, help="Area of ONE floor, not the total of all floors.")
